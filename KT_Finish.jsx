@@ -51,17 +51,27 @@ if (app.documents.length === 0) {
         };
     }
 
-    function drawRect(x1, y1, x2, y2, color) {
-        doc.selection.select([
-            [x1, y1],
-            [x2, y1],
-            [x2, y2],
-            [x1, y2]
-        ]);
+	function drawRect(x1, y1, x2, y2, color) {
+		x1 = Math.round(x1);
+		y1 = Math.round(y1);
+		x2 = Math.round(x2);
+		y2 = Math.round(y2);
 
-        doc.selection.fill(color, ColorBlendMode.NORMAL, 100, false);
-        doc.selection.deselect();
-    }
+		doc.selection.select(
+			[
+				[x1, y1],
+				[x2, y1],
+				[x2, y2],
+				[x1, y2]
+			],
+			SelectionType.REPLACE,
+			0,
+			false
+		);
+
+		doc.selection.fill(color, ColorBlendMode.NORMAL, 100, false);
+		doc.selection.deselect();
+	}
 
     var bounds = parseCutBounds();
 
