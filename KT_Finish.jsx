@@ -218,4 +218,17 @@ if (app.documents.length === 0) {
     }
 
     app.preferences.rulerUnits = oldUnits;
+	
+	// Fit on Screen, same as Ctrl+0
+	var fitDesc = new ActionDescriptor();
+	var fitRef = new ActionReference();
+
+	fitRef.putEnumerated(
+		charIDToTypeID("Mn  "),
+		charIDToTypeID("MnIt"),
+		charIDToTypeID("FtOn")
+	);
+
+	fitDesc.putReference(charIDToTypeID("null"), fitRef);
+	executeAction(charIDToTypeID("slct"), fitDesc, DialogModes.NO);
 }
